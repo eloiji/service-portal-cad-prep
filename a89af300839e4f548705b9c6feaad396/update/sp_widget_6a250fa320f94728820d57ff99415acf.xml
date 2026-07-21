@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
-  <sp_widget action="INSERT_OR_UPDATE">
-    <sys_id>6a250fa320f94728820d57ff99415acf</sys_id>
-    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
-    <sys_update_name>sp_widget_6a250fa320f94728820d57ff99415acf</sys_update_name>
-    <category>custom</category>
-    <client_script><![CDATA[api.controller = function($scope, $interval, $window) {
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $interval, $window) {
   var c = this;
 
   c.currentIndex = 0;
@@ -187,8 +184,8 @@
   });
 };
 ]]></client_script>
-    <controller_as>c</controller_as>
-    <css><![CDATA[/* Exam Take Widget Styles */
+        <controller_as>c</controller_as>
+        <css>/* Exam Take Widget Styles */
 
 /* Header */
 .sp-exam-header-panel {
@@ -255,7 +252,7 @@
   cursor: pointer;
   transition: all 0.15s;
   background: $background-primary;
-  &:hover {
+  &amp;:hover {
     background: $background-secondary;
     border-color: $brand-primary;
   }
@@ -316,7 +313,7 @@
   align-items: center;
   justify-content: center;
   transition: all 0.15s;
-  &:hover {
+  &amp;:hover {
     border-color: $brand-primary;
     background: $background-secondary;
   }
@@ -325,7 +322,7 @@
   background: $brand-primary;
   color: $btn-primary-color;
   border-color: $brand-primary;
-  &:hover {
+  &amp;:hover {
     background: $brand-primary-dark;
   }
 }
@@ -428,12 +425,12 @@
   border: none;
   background: $brand-primary;
   color: $btn-primary-color;
-  &:hover:not(:disabled) {
+  &amp;:hover:not(:disabled) {
     background: $brand-primary-dark;
     box-shadow: 0 2px 8px rgba($brand-primary, 0.3);
     color: $btn-primary-color;
   }
-  &:disabled {
+  &amp;:disabled {
     opacity: 0.55;
     cursor: not-allowed;
   }
@@ -474,22 +471,22 @@
   padding: 2px 4px;
   margin-left: 4px;
 }
-]]></css>
-    <data_table>sp_instance</data_table>
-    <demo_data/>
-    <description/>
-    <docs/>
-    <field_list/>
-    <has_preview>false</has_preview>
-    <id>x_1931947_servic_0_cad_exam_take</id>
-    <internal>false</internal>
-    <link>function link(scope, element, attrs, controller) {
-}</link>
-    <name>CAD Exam Take</name>
-    <option_schema/>
-    <public>false</public>
-    <roles/>
-    <script><![CDATA[(function() {
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_1931947_servic_0_cad_exam_take</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>CAD Exam Take</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
   data.exam = null;
   data.questions = [];
   data.attempt_id = '';
@@ -699,8 +696,20 @@
   }
 })();
 ]]></script>
-    <servicenow>false</servicenow>
-    <template><![CDATA[<div>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>eloiji</sys_created_by>
+        <sys_created_on>2026-07-21 04:06:50</sys_created_on>
+        <sys_id>6a250fa320f94728820d57ff99415acf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CAD Exam Take</sys_name>
+        <sys_package display_value="ServiceNow CAD Exam Prep" source="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow CAD Exam Prep">a89af300839e4f548705b9c6feaad396</sys_scope>
+        <sys_update_name>sp_widget_6a250fa320f94728820d57ff99415acf</sys_update_name>
+        <sys_updated_by>eloiji</sys_updated_by>
+        <sys_updated_on>2026-07-21 04:06:50</sys_updated_on>
+        <template><![CDATA[<div>
   <!-- Error State -->
   <div class="alert alert-danger" ng-if="c.data.mode === 'error'" role="alert">
     <span class="glyphicon glyphicon-exclamation-sign"></span>
@@ -880,5 +889,5 @@
   </div>
 </div>
 ]]></template>
-  </sp_widget>
+    </sp_widget>
 </record_update>

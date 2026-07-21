@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="3bf7ef00720a4992bf2403255174fd84" label="Exam" name="x_1931947_servic_0_exam" type="collection">
+        <element default="true" label="Active" max_length="40" name="active" type="boolean"/>
+        <element default="60" label="Total Questions" max_length="40" name="total_questions" type="integer"/>
+        <element default="90" label="Time Limit (minutes)" max_length="40" name="time_limit" type="integer"/>
+        <element display="true" label="Name" mandatory="true" max_length="200" name="name" type="string"/>
+        <element label="Description" max_length="1000" name="description" type="string"/>
+        <element label="Order" max_length="40" name="order" type="integer"/>
+    </element>
+</database>

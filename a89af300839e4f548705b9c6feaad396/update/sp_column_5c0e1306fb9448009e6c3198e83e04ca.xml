@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column">
-  <sp_column action="INSERT_OR_UPDATE">
-    <sys_id>5c0e1306fb9448009e6c3198e83e04ca</sys_id>
-    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
-    <sys_update_name>sp_column_5c0e1306fb9448009e6c3198e83e04ca</sys_update_name>
-    <class_name/>
-    <order>1</order>
-    <semantic_tag/>
-    <size>12</size>
-    <size_lg/>
-    <size_sm>12</size_sm>
-    <size_xs/>
-    <sp_row>a8368609ccd64b5199be0e5ee6bd7aa8</sp_row>
-  </sp_column>
+    <sp_column action="INSERT_OR_UPDATE">
+        <aria_label/>
+        <class_name/>
+        <order>1</order>
+        <semantic_tag/>
+        <size>12</size>
+        <size_lg/>
+        <size_sm>12</size_sm>
+        <size_xs/>
+        <sp_row display_value="1">a8368609ccd64b5199be0e5ee6bd7aa8</sp_row>
+        <sys_class_name>sp_column</sys_class_name>
+        <sys_created_by>eloiji</sys_created_by>
+        <sys_created_on>2026-07-21 04:06:49</sys_created_on>
+        <sys_id>5c0e1306fb9448009e6c3198e83e04ca</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1</sys_name>
+        <sys_package display_value="ServiceNow CAD Exam Prep" source="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow CAD Exam Prep">a89af300839e4f548705b9c6feaad396</sys_scope>
+        <sys_update_name>sp_column_5c0e1306fb9448009e6c3198e83e04ca</sys_update_name>
+        <sys_updated_by>eloiji</sys_updated_by>
+        <sys_updated_on>2026-07-21 04:06:49</sys_updated_on>
+    </sp_column>
 </record_update>

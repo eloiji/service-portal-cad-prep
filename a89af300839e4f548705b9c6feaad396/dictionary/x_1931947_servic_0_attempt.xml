@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="9e9d86fcc3fd4811b5a2401e90920e2f" label="Exam Attempt" name="x_1931947_servic_0_attempt" type="collection">
+        <element label="User" mandatory="true" max_length="32" name="user" reference="sys_user" type="reference"/>
+        <element label="Score" max_length="40" name="score" type="integer"/>
+        <element label="Start Time" mandatory="true" max_length="40" name="start_time" type="glide_date_time"/>
+        <element label="Total Questions" max_length="40" name="total_questions" type="integer"/>
+        <element label="Exam" mandatory="true" max_length="32" name="exam" reference="x_1931947_servic_0_exam" type="reference"/>
+        <element choice="3" default="in_progress" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Timed Out" sequence="2" value="timed_out"/>
+                <element inactive_on_update="false" label="In Progress" sequence="0" value="in_progress"/>
+                <element inactive_on_update="false" label="Completed" sequence="1" value="completed"/>
+            </choice>
+        </element>
+        <element label="End Time" max_length="40" name="end_time" type="glide_date_time"/>
+        <element label="Percentage" max_length="20" name="percentage" type="decimal"/>
+        <index name="index">
+            <element name="exam"/>
+        </index>
+        <index name="index2">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

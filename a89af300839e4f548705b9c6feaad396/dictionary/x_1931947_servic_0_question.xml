@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="41a6d01bf5464f3ea09282f95329d80c" label="Question" name="x_1931947_servic_0_question" type="collection">
+        <element label="Exam" mandatory="true" max_length="32" name="exam" reference="x_1931947_servic_0_exam" type="reference"/>
+        <element display="true" label="Question Text" mandatory="true" max_length="4000" name="question_text" type="string"/>
+        <element choice="3" default="multiple_choice" label="Question Type" mandatory="true" max_length="40" name="question_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Multiple Choice" sequence="0" value="multiple_choice"/>
+                <element inactive_on_update="false" label="Multiple Select" sequence="1" value="multiple_select"/>
+            </choice>
+        </element>
+        <element label="Explanation" max_length="2000" name="explanation" type="string"/>
+        <element label="Order" max_length="40" name="order" type="integer"/>
+        <index name="index">
+            <element name="exam"/>
+        </index>
+    </element>
+</database>

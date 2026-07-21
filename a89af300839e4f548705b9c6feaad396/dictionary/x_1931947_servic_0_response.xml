@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="32d86d8836384ffcb667ab98b4520c1c" label="User Response" name="x_1931947_servic_0_response" type="collection">
+        <element label="Attempt" mandatory="true" max_length="32" name="attempt" reference="x_1931947_servic_0_attempt" type="reference"/>
+        <element label="Is Correct" max_length="40" name="is_correct" type="boolean"/>
+        <element label="Selected Options" max_length="4000" name="selected_options" type="string"/>
+        <element label="Question" mandatory="true" max_length="32" name="question" reference="x_1931947_servic_0_question" type="reference"/>
+        <index name="index">
+            <element name="attempt"/>
+        </index>
+        <index name="index2">
+            <element name="question"/>
+        </index>
+    </element>
+</database>
