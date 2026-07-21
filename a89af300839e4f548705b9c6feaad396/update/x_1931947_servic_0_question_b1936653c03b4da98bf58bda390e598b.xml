@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_question">
+  <x_1931947_servic_0_question action="INSERT_OR_UPDATE">
+    <sys_id>b1936653c03b4da98bf58bda390e598b</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_question_b1936653c03b4da98bf58bda390e598b</sys_update_name>
+    <exam>3c51c4eb1525465c8c814e4b26207449</exam>
+    <explanation>The 'data' object is shared between the server script and client script. In the server script, you set properties on the data object (e.g., data.items = [...]), and they become accessible in the client script through c.data (where c is the controller alias).</explanation>
+    <order>5</order>
+    <question_text>Which object in the server script is used to pass data to the client in a Service Portal widget?</question_text>
+    <question_type>multiple_choice</question_type>
+  </x_1931947_servic_0_question>
+</record_update>

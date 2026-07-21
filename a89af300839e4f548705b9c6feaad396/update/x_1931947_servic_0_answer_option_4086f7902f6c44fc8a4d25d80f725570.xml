@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_answer_option">
+  <x_1931947_servic_0_answer_option action="INSERT_OR_UPDATE">
+    <sys_id>4086f7902f6c44fc8a4d25d80f725570</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_answer_option_4086f7902f6c44fc8a4d25d80f725570</sys_update_name>
+    <is_correct>true</is_correct>
+    <option_text>Make field read-only</option_text>
+    <order>2</order>
+    <question>6cfd5d7a0a6f47ca8d66e7f61788e921</question>
+  </x_1931947_servic_0_answer_option>
+</record_update>

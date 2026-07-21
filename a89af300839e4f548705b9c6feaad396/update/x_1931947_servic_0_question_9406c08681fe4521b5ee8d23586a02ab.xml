@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_question">
+  <x_1931947_servic_0_question action="INSERT_OR_UPDATE">
+    <sys_id>9406c08681fe4521b5ee8d23586a02ab</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_question_9406c08681fe4521b5ee8d23586a02ab</sys_update_name>
+    <exam>c51baeb591314954ac1ec31ca639c8c2</exam>
+    <explanation>ServiceNow ACLs support read, write, create, and delete operations. These four operations cover all CRUD actions on records and fields. Each can be configured independently with different roles, conditions, and scripts.</explanation>
+    <order>2</order>
+    <question_text>Which ACL operations are available in ServiceNow? (Select all that apply)</question_text>
+    <question_type>multiple_select</question_type>
+  </x_1931947_servic_0_question>
+</record_update>

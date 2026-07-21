@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="status" table="x_1931947_servic_0_attempt">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>9909af075a5643afaed46e84b2938d0c</sys_id>
+      <name>x_1931947_servic_0_attempt</name>
+      <element>status</element>
+      <label>In Progress</label>
+      <value>in_progress</value>
+      <sequence>0</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>cdede74fa7be4937bcc7035da50f646c</sys_id>
+      <name>x_1931947_servic_0_attempt</name>
+      <element>status</element>
+      <label>Completed</label>
+      <value>completed</value>
+      <sequence>1</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>41643451a4a645d3a94a3610573d68e9</sys_id>
+      <name>x_1931947_servic_0_attempt</name>
+      <element>status</element>
+      <label>Timed Out</label>
+      <value>timed_out</value>
+      <sequence>2</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>5a04ab796a3c47f8b32c5a6f86f569d6</sys_id>
+      <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+      <name>x_1931947_servic_0_attempt</name>
+      <element>status</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

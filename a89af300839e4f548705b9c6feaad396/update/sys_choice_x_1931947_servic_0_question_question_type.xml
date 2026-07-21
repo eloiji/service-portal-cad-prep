@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="question_type" table="x_1931947_servic_0_question">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>22da708f1ed64ab7b10e2ba2f24ea137</sys_id>
+      <name>x_1931947_servic_0_question</name>
+      <element>question_type</element>
+      <label>Multiple Choice</label>
+      <value>multiple_choice</value>
+      <sequence>0</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>b18f7966665a49f3b71e0308d46e9085</sys_id>
+      <name>x_1931947_servic_0_question</name>
+      <element>question_type</element>
+      <label>Multiple Select</label>
+      <value>multiple_select</value>
+      <sequence>1</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>12ebfc62eac44c428eccbb4628735c14</sys_id>
+      <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+      <name>x_1931947_servic_0_question</name>
+      <element>question_type</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

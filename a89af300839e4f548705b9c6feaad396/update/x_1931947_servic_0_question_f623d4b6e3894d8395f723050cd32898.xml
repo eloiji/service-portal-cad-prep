@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_question">
+  <x_1931947_servic_0_question action="INSERT_OR_UPDATE">
+    <sys_id>f623d4b6e3894d8395f723050cd32898</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_question_f623d4b6e3894d8395f723050cd32898</sys_update_name>
+    <exam>9d9b68255e1948a4908693aebdafd0b0</exam>
+    <explanation>ServiceNow supports four business rule types: before (runs before DB operation), after (runs after DB operation), async (runs asynchronously after), and display (runs when form is rendered). "During" is not a valid type.</explanation>
+    <order>5</order>
+    <question_text>Which of the following are valid business rule types? (Select all that apply)</question_text>
+    <question_type>multiple_select</question_type>
+  </x_1931947_servic_0_question>
+</record_update>

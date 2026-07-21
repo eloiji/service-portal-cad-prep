@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_question">
+  <x_1931947_servic_0_question action="INSERT_OR_UPDATE">
+    <sys_id>66fd9f81849b4447a64652ac2c292071</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_question_66fd9f81849b4447a64652ac2c292071</sys_update_name>
+    <exam>0fcc9969efaa4f46ada2c34a1358453e</exam>
+    <explanation>ServiceNow does not have an 'Array' column type. Valid types include String, Reference, Integer, Boolean, Choice, and others.</explanation>
+    <order>1</order>
+    <question_text>Which of the following is NOT a valid column type in ServiceNow?</question_text>
+    <question_type>multiple_choice</question_type>
+  </x_1931947_servic_0_question>
+</record_update>

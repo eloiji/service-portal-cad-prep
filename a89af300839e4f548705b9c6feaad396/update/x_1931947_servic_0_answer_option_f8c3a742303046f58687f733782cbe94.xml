@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_answer_option">
+  <x_1931947_servic_0_answer_option action="INSERT_OR_UPDATE">
+    <sys_id>f8c3a742303046f58687f733782cbe94</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_answer_option_f8c3a742303046f58687f733782cbe94</sys_update_name>
+    <is_correct>true</is_correct>
+    <option_text>Bootstrap 3</option_text>
+    <order>1</order>
+    <question>40e1c70ef0754cffb553bc7130ce84bb</question>
+  </x_1931947_servic_0_answer_option>
+</record_update>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_answer_option">
+  <x_1931947_servic_0_answer_option action="INSERT_OR_UPDATE">
+    <sys_id>09054c1e31fc48d49dc3477e1ffe9142</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_answer_option_09054c1e31fc48d49dc3477e1ffe9142</sys_update_name>
+    <is_correct>true</is_correct>
+    <option_text>Delete</option_text>
+    <order>4</order>
+    <question>9406c08681fe4521b5ee8d23586a02ab</question>
+  </x_1931947_servic_0_answer_option>
+</record_update>

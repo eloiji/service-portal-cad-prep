@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_answer_option">
+  <x_1931947_servic_0_answer_option action="INSERT_OR_UPDATE">
+    <sys_id>2e6e223590fc47f09e0fddf4ec22d8e0</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_answer_option_2e6e223590fc47f09e0fddf4ec22d8e0</sys_update_name>
+    <is_correct>false</is_correct>
+    <option_text>Set field value</option_text>
+    <order>4</order>
+    <question>6cfd5d7a0a6f47ca8d66e7f61788e921</question>
+  </x_1931947_servic_0_answer_option>
+</record_update>

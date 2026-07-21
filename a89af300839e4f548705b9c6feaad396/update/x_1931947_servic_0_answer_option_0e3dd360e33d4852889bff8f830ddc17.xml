@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_answer_option">
+  <x_1931947_servic_0_answer_option action="INSERT_OR_UPDATE">
+    <sys_id>0e3dd360e33d4852889bff8f830ddc17</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_answer_option_0e3dd360e33d4852889bff8f830ddc17</sys_update_name>
+    <is_correct>false</is_correct>
+    <option_text>sys_metadata</option_text>
+    <order>3</order>
+    <question>c27107a5f3ec4a1bb9a29f1e509931a1</question>
+  </x_1931947_servic_0_answer_option>
+</record_update>

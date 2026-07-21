@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_question">
+  <x_1931947_servic_0_question action="INSERT_OR_UPDATE">
+    <sys_id>2bb5eb85947f4cbf982437445b65dbfa</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_question_2bb5eb85947f4cbf982437445b65dbfa</sys_update_name>
+    <exam>c51baeb591314954ac1ec31ca639c8c2</exam>
+    <explanation>ACL stands for Access Control List. ACLs define security rules that restrict access to data by specifying who can read, write, create, or delete records and fields based on roles, conditions, and scripts.</explanation>
+    <order>1</order>
+    <question_text>What does ACL stand for in ServiceNow?</question_text>
+    <question_type>multiple_choice</question_type>
+  </x_1931947_servic_0_question>
+</record_update>

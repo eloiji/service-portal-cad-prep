@@ -1,0 +1,884 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>6a250fa320f94728820d57ff99415acf</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>sp_widget_6a250fa320f94728820d57ff99415acf</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function($scope, $interval, $window) {
+  var c = this;
+
+  c.currentIndex = 0;
+  c.answers = {};
+  c.timerDisplay = '';
+  c.timerExpired = false;
+  c.finishing = false;
+  c.showResults = false;
+  c.confirmFinish = false;
+
+  var timerInterval = null;
+  var totalSeconds = 0;
+
+  // Initialize timer
+  if (c.data.mode === 'exam' && c.data.exam) {
+    totalSeconds = (c.data.exam.time_limit || 90) * 60;
+    startTimer();
+  }
+
+  function startTimer() {
+    updateTimerDisplay();
+    timerInterval = $interval(function() {
+      totalSeconds--;
+      updateTimerDisplay();
+      if (totalSeconds <= 0) {
+        c.timerExpired = true;
+        $interval.cancel(timerInterval);
+        c.finishExam('timed_out');
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    var mins = Math.floor(totalSeconds / 60);
+    var secs = totalSeconds % 60;
+    c.timerDisplay = (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+  }
+
+  c.getCurrentQuestion = function() {
+    if (c.data.questions && c.data.questions.length > 0) {
+      return c.data.questions[c.currentIndex];
+    }
+    return null;
+  };
+
+  c.selectOption = function(question, optionId) {
+    if (!question) return;
+    if (question.question_type === 'multiple_choice') {
+      c.answers[question.sys_id] = optionId;
+    } else {
+      // multiple_select - toggle
+      if (!c.answers[question.sys_id]) {
+        c.answers[question.sys_id] = [];
+      }
+      var idx = c.answers[question.sys_id].indexOf(optionId);
+      if (idx > -1) {
+        c.answers[question.sys_id].splice(idx, 1);
+      } else {
+        c.answers[question.sys_id].push(optionId);
+      }
+    }
+  };
+
+  c.isSelected = function(question, optionId) {
+    if (!question || !c.answers[question.sys_id]) return false;
+    if (question.question_type === 'multiple_choice') {
+      return c.answers[question.sys_id] === optionId;
+    } else {
+      return c.answers[question.sys_id].indexOf(optionId) > -1;
+    }
+  };
+
+  c.isAnswered = function(index) {
+    var q = c.data.questions[index];
+    if (!q) return false;
+    var ans = c.answers[q.sys_id];
+    if (!ans) return false;
+    if (Array.isArray(ans)) return ans.length > 0;
+    return !!ans;
+  };
+
+  c.goToQuestion = function(index) {
+    saveCurrentAnswer();
+    c.currentIndex = index;
+  };
+
+  c.nextQuestion = function() {
+    saveCurrentAnswer();
+    if (c.currentIndex < c.data.questions.length - 1) {
+      c.currentIndex++;
+    }
+  };
+
+  c.prevQuestion = function() {
+    saveCurrentAnswer();
+    if (c.currentIndex > 0) {
+      c.currentIndex--;
+    }
+  };
+
+  function saveCurrentAnswer() {
+    var q = c.getCurrentQuestion();
+    if (!q) return;
+    var selected = c.answers[q.sys_id];
+    if (!selected) return;
+
+    var selectedStr = '';
+    if (Array.isArray(selected)) {
+      selectedStr = selected.join(',');
+    } else {
+      selectedStr = selected;
+    }
+
+    c.server.get({
+      action: 'submit_answer',
+      attempt_id: c.data.attempt_id,
+      question_id: q.sys_id,
+      selected_options: selectedStr
+    });
+  }
+
+  c.showFinishConfirm = function() {
+    c.confirmFinish = true;
+  };
+
+  c.cancelFinish = function() {
+    c.confirmFinish = false;
+  };
+
+  c.finishExam = function(status) {
+    if (c.finishing) return;
+    c.finishing = true;
+    c.confirmFinish = false;
+
+    // Save current answer first
+    saveCurrentAnswer();
+
+    if (timerInterval) {
+      $interval.cancel(timerInterval);
+    }
+
+    c.server.get({
+      action: 'finish_exam',
+      attempt_id: c.data.attempt_id,
+      status: status || 'completed'
+    }).then(function(r) {
+      c.data.results = r.data.results;
+      c.data.review = r.data.review;
+      c.showResults = true;
+      c.finishing = false;
+    });
+  };
+
+  c.getAnsweredCount = function() {
+    var count = 0;
+    for (var i = 0; i < c.data.questions.length; i++) {
+      if (c.isAnswered(i)) count++;
+    }
+    return count;
+  };
+
+  c.goToDashboard = function() {
+    $window.location.href = '?id=x_1931947_servic_0_cad_dashboard';
+  };
+
+  c.goToExams = function() {
+    $window.location.href = '?id=x_1931947_servic_0_cad_home';
+  };
+
+  c.wasOptionSelected = function(reviewItem, optionId) {
+    if (!reviewItem.selected_options) return false;
+    return reviewItem.selected_options.split(',').indexOf(optionId) > -1;
+  };
+
+  // Cleanup timer on destroy
+  $scope.$on('$destroy', function() {
+    if (timerInterval) {
+      $interval.cancel(timerInterval);
+    }
+  });
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[/* Exam Take Widget Styles */
+
+/* Header */
+.sp-exam-header-panel {
+  margin-bottom: 24px;
+}
+.sp-exam-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.sp-exam-title-area {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sp-exam-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: $text-color;
+  margin: 0;
+}
+
+/* Timer */
+.sp-timer {
+  font-size: 26px;
+  font-weight: 700;
+  color: $brand-primary;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: $background-secondary;
+  border-radius: $border-radius-base;
+  border: 1px solid $border-tertiary;
+}
+.sp-timer-warning {
+  color: $brand-danger;
+  background: $state-danger-bg;
+  border-color: $brand-danger;
+}
+
+/* Question Text */
+.sp-question-text {
+  font-size: $font-size-large;
+  color: $text-color;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* Options */
+.sp-options-list {
+  margin-bottom: 24px;
+}
+.sp-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid $border-tertiary;
+  border-radius: $border-radius-base;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: $background-primary;
+  &:hover {
+    background: $background-secondary;
+    border-color: $brand-primary;
+  }
+}
+.sp-option-selected {
+  background: rgba($brand-primary, 0.05);
+  border-color: $brand-primary;
+  box-shadow: 0 0 0 2px rgba($brand-primary, 0.15);
+}
+.sp-option-indicator {
+  font-size: 16px;
+  color: $text-muted;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.sp-option-selected .sp-option-indicator {
+  color: $brand-primary;
+}
+.sp-option-text {
+  font-size: $font-size-base;
+  color: $text-color;
+  line-height: 1.5;
+}
+
+/* Navigation */
+.sp-nav-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid $border-tertiary;
+}
+.sp-confirm-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Question Navigator */
+.sp-question-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.sp-q-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid $border-tertiary;
+  border-radius: $border-radius-base;
+  background: $background-primary;
+  color: $text-color;
+  font-size: $font-size-small;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  &:hover {
+    border-color: $brand-primary;
+    background: $background-secondary;
+  }
+}
+.sp-q-btn-active {
+  background: $brand-primary;
+  color: $btn-primary-color;
+  border-color: $brand-primary;
+  &:hover {
+    background: $brand-primary-dark;
+  }
+}
+.sp-q-btn-answered {
+  background: $state-success-bg;
+  border-color: $brand-success;
+  color: $brand-success;
+}
+
+/* Results */
+.sp-results-summary {
+  padding: 32px 0;
+}
+.sp-score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.sp-score-pass {
+  background: $state-success-bg;
+  border: 4px solid $brand-success;
+}
+.sp-score-fail {
+  background: $state-danger-bg;
+  border: 4px solid $brand-danger;
+}
+.sp-score-pct {
+  font-size: 32px;
+  font-weight: 700;
+  color: $text-color;
+}
+.sp-results-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+/* Review */
+.sp-review-list {
+  margin-top: 16px;
+}
+.sp-review-item {
+  padding: 16px;
+  border: 1px solid $border-tertiary;
+  border-radius: $border-radius-base;
+  margin-bottom: 12px;
+}
+.sp-review-correct {
+  border-left: 4px solid $brand-success;
+}
+.sp-review-incorrect {
+  border-left: 4px solid $brand-danger;
+}
+.sp-review-header {
+  margin-bottom: 12px;
+  font-size: $font-size-base;
+  line-height: 1.5;
+}
+.sp-review-options {
+  margin-left: 16px;
+}
+.sp-review-option {
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  border-radius: $border-radius-base;
+  font-size: $font-size-small;
+}
+.sp-review-option-correct {
+  background: $state-success-bg;
+}
+.sp-review-option-wrong {
+  background: $state-danger-bg;
+}
+.sp-review-explanation {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: $state-info-bg;
+  border-radius: $border-radius-base;
+  font-size: $font-size-small;
+}
+
+/* Buttons */
+.sp-btn-primary {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: $border-radius-base;
+  font-size: $font-size-base;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+  border: none;
+  background: $brand-primary;
+  color: $btn-primary-color;
+  &:hover:not(:disabled) {
+    background: $brand-primary-dark;
+    box-shadow: 0 2px 8px rgba($brand-primary, 0.3);
+    color: $btn-primary-color;
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+/* Loading */
+.sp-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: $text-muted;
+}
+.sp-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid $border-tertiary;
+  border-top-color: $brand-primary;
+  border-radius: 50%;
+  animation: sp-spin 0.7s linear infinite;
+  margin-bottom: 12px;
+}
+.sp-loader-text {
+  font-size: $font-size-small;
+  color: $text-muted;
+}
+@keyframes sp-spin {
+  to { transform: rotate(360deg); }
+}
+.sp-spin {
+  animation: sp-spin 0.8s linear infinite;
+}
+
+/* Label override for xs size */
+.label-xs {
+  font-size: 10px;
+  padding: 2px 4px;
+  margin-left: 4px;
+}
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description/>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_1931947_servic_0_cad_exam_take</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>CAD Exam Take</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.exam = null;
+  data.questions = [];
+  data.attempt_id = '';
+  data.message = '';
+  data.results = null;
+  data.mode = 'loading';
+
+  try {
+    var examId = $sp.getParameter('exam_id') || (options && options.exam_id) || '';
+
+    if (!examId) {
+      data.message = 'No exam specified.';
+      data.mode = 'error';
+      return;
+    }
+
+    // Handle actions from client
+    if (input && input.action === 'submit_answer') {
+      var respGr = new GlideRecord('x_1931947_servic_0_response');
+      respGr.addQuery('attempt', input.attempt_id);
+      respGr.addQuery('question', input.question_id);
+      respGr.setLimit(1);
+      respGr.query();
+
+      if (respGr.next()) {
+        respGr.setValue('selected_options', input.selected_options);
+        respGr.update();
+      } else {
+        respGr.initialize();
+        respGr.setValue('attempt', input.attempt_id);
+        respGr.setValue('question', input.question_id);
+        respGr.setValue('selected_options', input.selected_options);
+        respGr.setValue('is_correct', false);
+        respGr.insert();
+      }
+      data.mode = 'saved';
+      return;
+    }
+
+    if (input && input.action === 'finish_exam') {
+      // Calculate score
+      var attemptId = input.attempt_id;
+      var correctCount = 0;
+      var totalCount = 0;
+
+      var respCalc = new GlideRecord('x_1931947_servic_0_response');
+      respCalc.addQuery('attempt', attemptId);
+      respCalc.setLimit(200);
+      respCalc.query();
+
+      while (respCalc.next()) {
+        totalCount++;
+        var questionId = respCalc.getValue('question');
+        var selectedOpts = respCalc.getValue('selected_options') || '';
+
+        // Get correct answers for this question
+        var correctAnswers = [];
+        var optGr = new GlideRecord('x_1931947_servic_0_answer_option');
+        optGr.addQuery('question', questionId);
+        optGr.addQuery('is_correct', true);
+        optGr.setLimit(20);
+        optGr.query();
+        while (optGr.next()) {
+          correctAnswers.push(optGr.getUniqueValue());
+        }
+
+        // Compare selected vs correct
+        var selectedArr = selectedOpts ? selectedOpts.split(',') : [];
+        selectedArr.sort();
+        correctAnswers.sort();
+
+        var isCorrect = (selectedArr.join(',') === correctAnswers.join(','));
+        respCalc.setValue('is_correct', isCorrect);
+        respCalc.update();
+
+        if (isCorrect) {
+          correctCount++;
+        }
+      }
+
+      // Update attempt record
+      var attemptUpd = new GlideRecord('x_1931947_servic_0_attempt');
+      if (attemptUpd.get(attemptId)) {
+        attemptUpd.setValue('score', correctCount);
+        attemptUpd.setValue('total_questions', totalCount);
+        var percentage = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
+        attemptUpd.setValue('percentage', percentage);
+        attemptUpd.setValue('status', input.status || 'completed');
+        var endTime = new GlideDateTime();
+        attemptUpd.setValue('end_time', endTime.getValue());
+        attemptUpd.update();
+
+        data.results = {
+          score: correctCount,
+          total: totalCount,
+          percentage: percentage,
+          passed: percentage >= 70,
+          status: input.status || 'completed'
+        };
+      }
+
+      // Get detailed results for review
+      data.review = [];
+      var revGr = new GlideRecord('x_1931947_servic_0_response');
+      revGr.addQuery('attempt', attemptId);
+      revGr.setLimit(200);
+      revGr.query();
+      while (revGr.next()) {
+        var qId = revGr.getValue('question');
+        var qGr = new GlideRecord('x_1931947_servic_0_question');
+        qGr.setLimit(1);
+        if (qGr.get(qId)) {
+          var reviewItem = {
+            question_text: qGr.getValue('question_text') + '',
+            explanation: qGr.getValue('explanation') + '',
+            is_correct: revGr.getValue('is_correct') == '1',
+            selected_options: revGr.getValue('selected_options') || ''
+          };
+
+          // Get all options for this question
+          reviewItem.options = [];
+          var allOpts = new GlideRecord('x_1931947_servic_0_answer_option');
+          allOpts.addQuery('question', qId);
+          allOpts.orderBy('order');
+          allOpts.setLimit(20);
+          allOpts.query();
+          while (allOpts.next()) {
+            reviewItem.options.push({
+              sys_id: allOpts.getUniqueValue(),
+              option_text: allOpts.getValue('option_text') + '',
+              is_correct: allOpts.getValue('is_correct') == '1'
+            });
+          }
+          data.review.push(reviewItem);
+        }
+      }
+
+      data.mode = 'results';
+      return;
+    }
+
+    // Initial load - get exam details and create attempt
+    var examGr = new GlideRecord('x_1931947_servic_0_exam');
+    if (!examGr.get(examId)) {
+      data.message = 'Exam not found.';
+      data.mode = 'error';
+      return;
+    }
+
+    data.exam = {
+      sys_id: examGr.getUniqueValue(),
+      name: examGr.getValue('name') + '',
+      time_limit: parseInt(examGr.getValue('time_limit')) || 90,
+      total_questions: parseInt(examGr.getValue('total_questions')) || 0
+    };
+
+    // Create a new attempt
+    var attemptGr = new GlideRecord('x_1931947_servic_0_attempt');
+    attemptGr.initialize();
+    attemptGr.setValue('user', gs.getUserID());
+    attemptGr.setValue('exam', examId);
+    var startTime = new GlideDateTime();
+    attemptGr.setValue('start_time', startTime.getValue());
+    attemptGr.setValue('status', 'in_progress');
+    attemptGr.setValue('total_questions', data.exam.total_questions);
+    data.attempt_id = attemptGr.insert() + '';
+
+    // Load all questions with their answer options
+    var qGr = new GlideRecord('x_1931947_servic_0_question');
+    qGr.addQuery('exam', examId);
+    qGr.orderBy('order');
+    qGr.setLimit(200);
+    qGr.query();
+
+    while (qGr.next()) {
+      var question = {
+        sys_id: qGr.getUniqueValue(),
+        question_text: qGr.getValue('question_text') + '',
+        question_type: qGr.getValue('question_type') + '',
+        order: parseInt(qGr.getValue('order')) || 0,
+        options: []
+      };
+
+      var optionsGr = new GlideRecord('x_1931947_servic_0_answer_option');
+      optionsGr.addQuery('question', question.sys_id);
+      optionsGr.orderBy('order');
+      optionsGr.setLimit(20);
+      optionsGr.query();
+
+      while (optionsGr.next()) {
+        question.options.push({
+          sys_id: optionsGr.getUniqueValue(),
+          option_text: optionsGr.getValue('option_text') + '',
+          order: parseInt(optionsGr.getValue('order')) || 0
+        });
+      }
+
+      data.questions.push(question);
+    }
+
+    data.mode = 'exam';
+
+  } catch (e) {
+    gs.error('Exam Take Widget error: ' + e.message);
+    data.message = 'An error occurred: ' + e.message;
+    data.mode = 'error';
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div>
+  <!-- Error State -->
+  <div class="alert alert-danger" ng-if="c.data.mode === 'error'" role="alert">
+    <span class="glyphicon glyphicon-exclamation-sign"></span>
+    {{c.data.message}}
+    <button type="button" class="btn btn-default btn-sm pull-right" ng-click="c.goToExams()">
+      Back to Exams
+    </button>
+  </div>
+
+  <!-- Exam Mode -->
+  <div ng-if="c.data.mode === 'exam' && !c.showResults">
+    <!-- Exam Header -->
+    <div class="panel panel-default sp-exam-header-panel">
+      <div class="panel-body sp-exam-header">
+        <div class="sp-exam-title-area">
+          <h3 class="sp-exam-name">{{c.data.exam.name}}</h3>
+          <span class="text-muted">
+            Question {{c.currentIndex + 1}} of {{c.data.questions.length}}
+            &middot; {{c.getAnsweredCount()}} answered
+          </span>
+        </div>
+        <div class="sp-timer" ng-class="{'sp-timer-warning': c.timerDisplay && c.timerDisplay < '05:00'}">
+          <span class="glyphicon glyphicon-time"></span>
+          {{c.timerDisplay}}
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="row">
+      <!-- Question Area -->
+      <div class="col-md-9 col-xs-12">
+        <div class="panel panel-default" ng-if="c.getCurrentQuestion()">
+          <div class="panel-heading">
+            <span class="label label-info" ng-if="c.getCurrentQuestion().question_type === 'multiple_choice'">Single Answer</span>
+            <span class="label label-warning" ng-if="c.getCurrentQuestion().question_type === 'multiple_select'">Multiple Answers</span>
+          </div>
+          <div class="panel-body">
+            <p class="sp-question-text">{{c.getCurrentQuestion().question_text}}</p>
+
+            <!-- Answer Options -->
+            <div class="sp-options-list">
+              <div class="sp-option"
+                   ng-repeat="opt in c.getCurrentQuestion().options track by opt.sys_id"
+                   ng-click="c.selectOption(c.getCurrentQuestion(), opt.sys_id)"
+                   ng-class="{'sp-option-selected': c.isSelected(c.getCurrentQuestion(), opt.sys_id)}">
+                <span class="sp-option-indicator" ng-if="c.getCurrentQuestion().question_type === 'multiple_choice'">
+                  <span class="glyphicon" ng-class="c.isSelected(c.getCurrentQuestion(), opt.sys_id) ? 'glyphicon-record' : 'glyphicon-unchecked'"></span>
+                </span>
+                <span class="sp-option-indicator" ng-if="c.getCurrentQuestion().question_type === 'multiple_select'">
+                  <span class="glyphicon" ng-class="c.isSelected(c.getCurrentQuestion(), opt.sys_id) ? 'glyphicon-check' : 'glyphicon-unchecked'"></span>
+                </span>
+                <span class="sp-option-text">{{opt.option_text}}</span>
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="sp-nav-buttons">
+              <button type="button" class="btn btn-default" ng-click="c.prevQuestion()" ng-disabled="c.currentIndex === 0">
+                <span class="glyphicon glyphicon-chevron-left"></span> Previous
+              </button>
+              <button type="button" class="btn btn-default" ng-click="c.nextQuestion()" ng-disabled="c.currentIndex === c.data.questions.length - 1">
+                Next <span class="glyphicon glyphicon-chevron-right"></span>
+              </button>
+              <button type="button" class="btn btn-primary sp-btn-primary" ng-click="c.showFinishConfirm()" ng-if="!c.confirmFinish">
+                <span class="glyphicon glyphicon-ok"></span> Finish Exam
+              </button>
+            </div>
+
+            <!-- Confirm Finish -->
+            <div class="alert alert-warning" ng-if="c.confirmFinish" role="alert">
+              <strong>Are you sure?</strong> You have answered {{c.getAnsweredCount()}} of {{c.data.questions.length}} questions.
+              <div class="sp-confirm-buttons">
+                <button type="button" class="btn btn-primary sp-btn-primary" ng-click="c.finishExam('completed')" ng-disabled="c.finishing">
+                  <span class="glyphicon glyphicon-ok" ng-if="!c.finishing"></span>
+                  <span class="glyphicon glyphicon-refresh" ng-class="{'sp-spin': c.finishing}" ng-if="c.finishing"></span>
+                  Yes, Submit
+                </button>
+                <button type="button" class="btn btn-default" ng-click="c.cancelFinish()">
+                  Continue Exam
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Navigator Sidebar -->
+      <div class="col-md-3 col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4 class="panel-title">Questions</h4>
+          </div>
+          <div class="panel-body sp-question-nav">
+            <button type="button"
+                    class="sp-q-btn"
+                    ng-repeat="q in c.data.questions track by q.sys_id"
+                    ng-click="c.goToQuestion($index)"
+                    ng-class="{'sp-q-btn-active': $index === c.currentIndex, 'sp-q-btn-answered': c.isAnswered($index) && $index !== c.currentIndex}">
+              {{$index + 1}}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Mode -->
+  <div ng-if="c.showResults && c.data.results">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">
+          <span class="glyphicon glyphicon-stats"></span> Exam Results
+        </h3>
+      </div>
+      <div class="panel-body">
+        <!-- Score Summary -->
+        <div class="sp-results-summary text-center">
+          <div class="sp-score-circle" ng-class="c.data.results.passed ? 'sp-score-pass' : 'sp-score-fail'">
+            <span class="sp-score-pct">{{c.data.results.percentage}}%</span>
+          </div>
+          <h3 ng-if="c.data.results.passed" class="text-success">
+            <span class="glyphicon glyphicon-ok-circle"></span> Passed!
+          </h3>
+          <h3 ng-if="!c.data.results.passed" class="text-danger">
+            <span class="glyphicon glyphicon-remove-circle"></span> Not Passed
+          </h3>
+          <p class="text-muted">
+            You scored {{c.data.results.score}} out of {{c.data.results.total}} (70% required to pass)
+          </p>
+          <p ng-if="c.data.results.status === 'timed_out'" class="text-warning">
+            <span class="glyphicon glyphicon-warning-sign"></span> Time expired
+          </p>
+          <div class="sp-results-actions">
+            <button type="button" class="btn btn-primary sp-btn-primary" ng-click="c.goToDashboard()">
+              <span class="glyphicon glyphicon-stats"></span> View Dashboard
+            </button>
+            <button type="button" class="btn btn-default" ng-click="c.goToExams()">
+              <span class="glyphicon glyphicon-repeat"></span> Take Another Exam
+            </button>
+          </div>
+        </div>
+
+        <!-- Answer Review -->
+        <hr>
+        <h4>Answer Review</h4>
+        <div class="sp-review-list" ng-if="c.data.review">
+          <div class="sp-review-item" ng-repeat="item in c.data.review track by $index" ng-class="item.is_correct ? 'sp-review-correct' : 'sp-review-incorrect'">
+            <div class="sp-review-header">
+              <span class="label" ng-class="item.is_correct ? 'label-success' : 'label-danger'">
+                {{item.is_correct ? 'Correct' : 'Incorrect'}}
+              </span>
+              <strong>Q{{$index + 1}}:</strong> {{item.question_text}}
+            </div>
+            <div class="sp-review-options">
+              <div ng-repeat="opt in item.options track by opt.sys_id" class="sp-review-option"
+                   ng-class="{'sp-review-option-correct': opt.is_correct, 'sp-review-option-wrong': c.wasOptionSelected(item, opt.sys_id) && !opt.is_correct}">
+                <span class="glyphicon" ng-class="opt.is_correct ? 'glyphicon-ok text-success' : (c.wasOptionSelected(item, opt.sys_id) ? 'glyphicon-remove text-danger' : 'glyphicon-minus text-muted')"></span>
+                {{opt.option_text}}
+                <span class="label label-success label-xs" ng-if="opt.is_correct">Correct Answer</span>
+                <span class="label label-danger label-xs" ng-if="c.wasOptionSelected(item, opt.sys_id) && !opt.is_correct">Your Answer</span>
+              </div>
+            </div>
+            <div class="sp-review-explanation" ng-if="item.explanation">
+              <em class="text-muted"><span class="glyphicon glyphicon-info-sign"></span> {{item.explanation}}</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading/Finishing Overlay -->
+  <div class="sp-loader text-center" ng-if="c.finishing">
+    <div class="sp-spinner"></div>
+    <p class="sp-loader-text">Calculating your results...</p>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

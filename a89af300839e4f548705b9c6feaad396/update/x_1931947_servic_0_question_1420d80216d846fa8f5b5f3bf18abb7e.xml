@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_question">
+  <x_1931947_servic_0_question action="INSERT_OR_UPDATE">
+    <sys_id>1420d80216d846fa8f5b5f3bf18abb7e</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_question_1420d80216d846fa8f5b5f3bf18abb7e</sys_update_name>
+    <exam>cfb6ae60aecd431eaa18d4c284767d46</exam>
+    <explanation>Scoped applications must use the x_vendor_app_ prefix for custom tables, where vendor is the company code and app is the application identifier. The u_ prefix is for global custom fields, sys_ is reserved for system tables.</explanation>
+    <order>4</order>
+    <question_text>In a scoped application, what prefix must custom tables use?</question_text>
+    <question_type>multiple_choice</question_type>
+  </x_1931947_servic_0_question>
+</record_update>

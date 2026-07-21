@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_question">
+  <x_1931947_servic_0_question action="INSERT_OR_UPDATE">
+    <sys_id>5ac207101e7d41dbb600d70f4bd46adb</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_question_5ac207101e7d41dbb600d70f4bd46adb</sys_update_name>
+    <exam>9d9b68255e1948a4908693aebdafd0b0</exam>
+    <explanation>An "after" business rule executes after the database operation (insert, update, delete) has completed. "Before" rules run before the operation, "display" rules run when a form is loaded, and "async" rules run asynchronously after the operation.</explanation>
+    <order>1</order>
+    <question_text>What type of business rule executes AFTER the database operation?</question_text>
+    <question_type>multiple_choice</question_type>
+  </x_1931947_servic_0_question>
+</record_update>

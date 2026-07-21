@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_answer_option">
+  <x_1931947_servic_0_answer_option action="INSERT_OR_UPDATE">
+    <sys_id>fa7b04b221f84d8496619de4181e78b9</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_answer_option_fa7b04b221f84d8496619de4181e78b9</sys_update_name>
+    <is_correct>true</is_correct>
+    <option_text>ACLs on the parent table apply to child tables by default</option_text>
+    <order>4</order>
+    <question>367ec2d184a94c08a41f907a23c4b211</question>
+  </x_1931947_servic_0_answer_option>
+</record_update>

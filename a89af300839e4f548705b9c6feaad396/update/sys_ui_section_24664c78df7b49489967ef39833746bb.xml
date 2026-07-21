@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section caption="Attempt Details" section_id="24664c78df7b49489967ef39833746bb" sys_domain="global" table="x_1931947_servic_0_attempt" view="">
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>927eed3fbc924792a44d01523c272d58</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>user</element>
+      <position>1</position>
+      <sys_id>34003466475b49fe83da87c9e4379fff</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>exam</element>
+      <position>2</position>
+      <sys_id>0541591047fa44ab97b5623e69734144</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>start_time</element>
+      <position>3</position>
+      <sys_id>8e1675a7e83544f29f44524fd99e8655</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>end_time</element>
+      <position>4</position>
+      <sys_id>2ed3c18899484620af23801e8d452f15</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.split</element>
+      <position>5</position>
+      <sys_id>45866c2ba41f4b31bccbbeef5050739a</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>score</element>
+      <position>6</position>
+      <sys_id>2e2afb7fbae34a429e09f523598c3bf0</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>total_questions</element>
+      <position>7</position>
+      <sys_id>df74a220bac04b5d981319a6ce7aa6a0</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>percentage</element>
+      <position>8</position>
+      <sys_id>493df24a757a470db3ae9d17c526f1e3</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>status</element>
+      <position>9</position>
+      <sys_id>7f6a187cc219409090a91e8b5d101fd1</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.end_split</element>
+      <position>10</position>
+      <sys_id>d1f1be3e75ec449b923cf9a316088472</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_section action="INSERT_OR_UPDATE">
+      <caption>Attempt Details</caption>
+      <header>false</header>
+      <name>x_1931947_servic_0_attempt</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>24664c78df7b49489967ef39833746bb</sys_id>
+      <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view display_value="Default view" name="NULL">Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+</record_update>

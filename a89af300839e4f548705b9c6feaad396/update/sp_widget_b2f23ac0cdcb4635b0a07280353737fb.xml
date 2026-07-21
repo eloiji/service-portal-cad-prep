@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>b2f23ac0cdcb4635b0a07280353737fb</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>sp_widget_b2f23ac0cdcb4635b0a07280353737fb</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function() {
+  var c = this;
+
+  c.startExam = function(examId) {
+    window.location.href = '?id=x_1931947_servic_0_cad_exam&exam_id=' + examId;
+  };
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sp-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid $border-tertiary;
+  border-radius: $border-radius-large;
+  box-shadow: 0 1px 4px rgba($text-color, 0.07);
+  background: $background-primary;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.sp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: $background-primary;
+  border-bottom: 1px solid $border-tertiary;
+  min-height: 52px;
+  flex-shrink: 0;
+}
+.sp-card-title {
+  font-size: $font-size-large;
+  font-weight: 600;
+  color: $text-color;
+  margin: 0;
+}
+.sp-card-body {
+  padding: 24px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+.sp-card-content {
+  flex: 1 1 auto;
+}
+.sp-card-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.sp-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+.sp-card-grid > [class*="col-"] {
+  display: flex;
+  margin-bottom: 24px;
+}
+.sp-exam-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.sp-meta-item {
+  font-size: $font-size-small;
+  color: $text-muted;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sp-exam-stats {
+  margin-bottom: 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sp-btn-primary {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: $border-radius-base;
+  font-size: $font-size-base;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+  border: none;
+  background: $brand-primary;
+  color: $btn-primary-color;
+  &:hover:not(:disabled) {
+    background: $brand-primary-dark;
+    box-shadow: 0 2px 8px rgba($brand-primary, 0.3);
+    color: $btn-primary-color;
+  }
+}
+.sp-empty-state {
+  padding: 64px 24px;
+}
+.sp-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+  opacity: 0.35;
+  color: $text-muted;
+}
+.sp-empty-title {
+  font-size: $font-size-large;
+  font-weight: 600;
+  color: $text-color;
+  margin-bottom: 8px;
+}
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description/>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_1931947_servic_0_cad_exam_list</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>CAD Exam List</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.exams = [];
+  data.message = '';
+
+  try {
+    var userId = gs.getUserID();
+
+    var gr = new GlideRecord('x_1931947_servic_0_exam');
+    gr.addQuery('active', true);
+    gr.orderBy('order');
+    gr.setLimit(50);
+    gr.query();
+
+    while (gr.next()) {
+      var examId = gr.getUniqueValue();
+      var exam = {
+        sys_id: examId,
+        name: gr.getValue('name') + '',
+        description: gr.getValue('description') + '',
+        time_limit: gr.getValue('time_limit') + '',
+        total_questions: gr.getValue('total_questions') + '',
+        attempts: 0,
+        best_score: 0
+      };
+
+      // Get attempt count and best score for this user/exam
+      var attemptGr = new GlideRecord('x_1931947_servic_0_attempt');
+      attemptGr.addQuery('user', userId);
+      attemptGr.addQuery('exam', examId);
+      attemptGr.addQuery('status', '!=', 'in_progress');
+      attemptGr.setLimit(100);
+      attemptGr.query();
+
+      var attemptCount = 0;
+      var bestScore = 0;
+      while (attemptGr.next()) {
+        attemptCount++;
+        var pct = parseInt(attemptGr.getValue('percentage')) || 0;
+        if (pct > bestScore) {
+          bestScore = pct;
+        }
+      }
+      exam.attempts = attemptCount;
+      exam.best_score = bestScore;
+
+      data.exams.push(exam);
+    }
+  } catch (e) {
+    gs.error('Exam List Widget error: ' + e.message);
+    data.message = 'An error occurred loading exams.';
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div>
+  <div class="alert alert-danger" ng-if="c.data.message" role="alert">
+    <span class="glyphicon glyphicon-exclamation-sign"></span>
+    {{c.data.message}}
+  </div>
+
+  <div class="row sp-card-grid" ng-if="c.data.exams.length > 0">
+    <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="exam in c.data.exams track by exam.sys_id">
+      <div class="panel panel-default sp-card">
+        <div class="panel-heading sp-card-header">
+          <h3 class="panel-title sp-card-title">{{exam.name}}</h3>
+        </div>
+        <div class="panel-body sp-card-body">
+          <div class="sp-card-content">
+            <p class="text-muted">{{exam.description}}</p>
+            <div class="sp-exam-meta">
+              <span class="sp-meta-item">
+                <span class="glyphicon glyphicon-question-sign"></span>
+                {{exam.total_questions}} Questions
+              </span>
+              <span class="sp-meta-item">
+                <span class="glyphicon glyphicon-time"></span>
+                {{exam.time_limit}} min
+              </span>
+            </div>
+            <div class="sp-exam-stats" ng-if="exam.attempts > 0">
+              <span class="label label-info">{{exam.attempts}} Attempt(s)</span>
+              <span class="label label-success">Best: {{exam.best_score}}%</span>
+            </div>
+            <div class="sp-exam-stats" ng-if="exam.attempts === 0">
+              <span class="label label-default">Not attempted</span>
+            </div>
+          </div>
+          <div class="sp-card-bottom">
+            <button type="button" class="btn btn-primary sp-btn-primary" ng-click="c.startExam(exam.sys_id)">
+              <span class="glyphicon glyphicon-play"></span> Start Exam
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sp-empty-state text-center" ng-if="c.data.exams.length === 0 && !c.data.message">
+    <span class="glyphicon glyphicon-education sp-empty-icon"></span>
+    <h4 class="sp-empty-title">No Exams Available</h4>
+    <p class="text-muted">There are currently no active practice exams. Check back later.</p>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

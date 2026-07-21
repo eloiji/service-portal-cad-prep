@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_exam">
+  <x_1931947_servic_0_exam action="INSERT_OR_UPDATE">
+    <sys_id>0fcc9969efaa4f46ada2c34a1358453e</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_exam_0fcc9969efaa4f46ada2c34a1358453e</sys_update_name>
+    <active>true</active>
+    <description>Covers tables, columns, data types, and platform architecture</description>
+    <name>CAD Practice Exam 1 - Platform Fundamentals</name>
+    <order>1</order>
+    <time_limit>90</time_limit>
+    <total_questions>60</total_questions>
+  </x_1931947_servic_0_exam>
+</record_update>

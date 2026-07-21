@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section caption="Response Details" section_id="3f824f489a5c451caedb9fbb63047a6c" sys_domain="global" table="x_1931947_servic_0_response" view="">
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>18ed6cc98eea4ee0b4c422ae2ae4a291</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Response Details" display_value="Response Details" name="x_1931947_servic_0_response" sys_domain="global" view="Default view">3f824f489a5c451caedb9fbb63047a6c</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>attempt</element>
+      <position>1</position>
+      <sys_id>f2083679d5374e19a8ce5f026a1e7aef</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Response Details" display_value="Response Details" name="x_1931947_servic_0_response" sys_domain="global" view="Default view">3f824f489a5c451caedb9fbb63047a6c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>question</element>
+      <position>2</position>
+      <sys_id>fd700bbadcf045219fc31fe6a8cb3521</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Response Details" display_value="Response Details" name="x_1931947_servic_0_response" sys_domain="global" view="Default view">3f824f489a5c451caedb9fbb63047a6c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.split</element>
+      <position>3</position>
+      <sys_id>9ada48703e264c7797bef0e9fff1cdbd</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Response Details" display_value="Response Details" name="x_1931947_servic_0_response" sys_domain="global" view="Default view">3f824f489a5c451caedb9fbb63047a6c</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>is_correct</element>
+      <position>4</position>
+      <sys_id>4c18949ac13c4e4ba7dd0b8767e36d34</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Response Details" display_value="Response Details" name="x_1931947_servic_0_response" sys_domain="global" view="Default view">3f824f489a5c451caedb9fbb63047a6c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.end_split</element>
+      <position>5</position>
+      <sys_id>9fed978184404ccf8c381a6bb6349caf</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Response Details" display_value="Response Details" name="x_1931947_servic_0_response" sys_domain="global" view="Default view">3f824f489a5c451caedb9fbb63047a6c</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>selected_options</element>
+      <position>6</position>
+      <sys_id>6edbfdb539434bfaa45a9bad139346f9</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Response Details" display_value="Response Details" name="x_1931947_servic_0_response" sys_domain="global" view="Default view">3f824f489a5c451caedb9fbb63047a6c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_section action="INSERT_OR_UPDATE">
+      <caption>Response Details</caption>
+      <header>false</header>
+      <name>x_1931947_servic_0_response</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>3f824f489a5c451caedb9fbb63047a6c</sys_id>
+      <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view display_value="Default view" name="NULL">Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+</record_update>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_1931947_servic_0_question">
+  <x_1931947_servic_0_question action="INSERT_OR_UPDATE">
+    <sys_id>2dfade0be30740dda2186d8b835a3003</sys_id>
+    <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+    <sys_update_name>x_1931947_servic_0_question_2dfade0be30740dda2186d8b835a3003</sys_update_name>
+    <exam>cfb6ae60aecd431eaa18d4c284767d46</exam>
+    <explanation>Client scripts execute in the order: onLoad (when form loads), onChange (when field values change), and onSubmit (when form is submitted). This is the natural lifecycle of a form interaction.</explanation>
+    <order>1</order>
+    <question_text>What is the correct order of execution for client scripts on form load?</question_text>
+    <question_type>multiple_choice</question_type>
+  </x_1931947_servic_0_question>
+</record_update>

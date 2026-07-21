@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_form_sections form_id="21ca3cd2895d4a18aa11b6393a3d0316" sys_domain="global" table="x_1931947_servic_0_attempt">
+    <sys_ui_form_section action="INSERT_OR_UPDATE">
+      <position>0</position>
+      <sys_id>cbfe2a523537473785b637661bae3ecf</sys_id>
+      <sys_ui_form display_value="x_1931947_servic_0_attempt" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">21ca3cd2895d4a18aa11b6393a3d0316</sys_ui_form>
+      <sys_ui_section caption="Attempt Details" display_value="Attempt Details" name="x_1931947_servic_0_attempt" sys_domain="global" view="Default view">24664c78df7b49489967ef39833746bb</sys_ui_section>
+    </sys_ui_form_section>
+    <sys_ui_form action="INSERT_OR_UPDATE">
+      <name>x_1931947_servic_0_attempt</name>
+      <roles/>
+      <sys_id>21ca3cd2895d4a18aa11b6393a3d0316</sys_id>
+      <sys_scope display_value="x_1931947_servic_0">a89af300839e4f548705b9c6feaad396</sys_scope>
+      <sys_user/>
+      <view display_value="Default view" name="NULL">Default view</view>
+      <view_name/>
+    </sys_ui_form>
+  </sys_ui_form_sections>
+</record_update>
